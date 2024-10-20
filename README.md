@@ -1,8 +1,7 @@
 BallBall 🎮
 ===========
 
-A simple GameBoy game consisting of two balls. My first GameBoy game created
-using [GBDK-2020](https://github.com/gbdk-2020/gbdk-2020) in C!
+My first GameBoy game created using [GBDK-2020](https://github.com/gbdk-2020/gbdk-2020) in C!
 
 ## 📥 Quick Start
 ### Download
