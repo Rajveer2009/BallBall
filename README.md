@@ -6,7 +6,7 @@ using [GBDK-2020](https://github.com/gbdk-2020/gbdk-2020) in C!
 
 ## 📥 Quick Start
 ### Download
-- [Download ROM file directly](https://git.sr.ht/~rajveer2009/BallBall/blob/master/BallBall.gb)
+- [Download ROM file directly](https://git.sr.ht/~rajveer2009/BallBall/blob/main/BallBall.gb)
 - Load the .gb file in your favorite GameBoy emulator and play!
 
 🎯 Game Overview
