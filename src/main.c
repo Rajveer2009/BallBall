@@ -4,10 +4,11 @@
 #include <gb/gb.h>
 #include <rand.h>
 #include <stdio.h>
+#include <time.h>
 
 // Constants
 const unsigned char square_wave[] = {
-    0x00, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0xFF,
+  0x00, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0xFF,
 };
 
 // Global variables
@@ -20,16 +21,19 @@ uint8_t check_collision(uint8_t x1, uint8_t y1, uint8_t w1, uint8_t h1,
 }
 
 void play_sound() {
-  NR52_REG = 0x80;
-  NR51_REG = 0xFF;
+  NR52_REG = 0x80;  // Turn on sound
+  NR51_REG = 0xFF;  // Enable all channels
+  NR50_REG = 0x77;  // Max volume
   NR10_REG = 0x00;
   NR11_REG = 0x3F;
   NR12_REG = 0xF3;
-  NR13_REG = 0x20;
-  NR14_REG = 0x80;
+  NR13_REG = 0x00;
+  NR14_REG = 0x86;
 }
 
 void print_score() { printf("%d\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", score); }
+
+void print_time() { printf("%d\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", clock() / CLOCKS_PER_SEC); }
 
 // Main game function
 void main() {
@@ -50,22 +54,25 @@ void main() {
   SHOW_SPRITES;
 
   while (1) {
-    switch (joypad()) {
-    case J_LEFT:
+    uint8_t input = joypad();
+
+    if (input & J_LEFT) {
       player_x -= 2;
-      break;
-    case J_RIGHT:
+    }
+    if (input & J_RIGHT) {
       player_x += 2;
-      break;
-    case J_UP:
+    }
+    if (input & J_UP) {
       player_y -= 2;
-      break;
-    case J_DOWN:
+    }
+    if (input & J_DOWN) {
       player_y += 2;
-      break;
-    case J_A:
-      print_score();  
-      break;
+    }
+    if (input & J_A) {
+      print_score();
+    }
+    if (input & J_B) {
+      print_time();
     }
 
     move_sprite(0, player_x, player_y);
